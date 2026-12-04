@@ -1,3 +1,25 @@
+// 【别人用】
+function main(config) {
+  if (config && Array.isArray(config.proxies)) {
+    config.proxies.forEach((proxy) => {
+      // 1. 修复 obfs=none 导致的缺少密码报错
+      if (proxy.obfs === "none") {
+        delete proxy.obfs;
+      }
+      // 2. 修复指纹中未解码的 %3A 字符报错
+      if (typeof proxy.fingerprint === "string" && proxy.fingerprint.includes("%3A")) {
+        proxy.fingerprint = decodeURIComponent(proxy.fingerprint);
+      }
+    });
+  }
+  return config;
+}
+
+
+
+
+
+
 // 【单位办公配置说明｜2026-11-13】
 // 目的：企业微信和单位网站直连；单位域名交给单位 DNS 查询，避免逐个固定网站 IP。
 // 适用网络：单位网络；或已连接且能访问单位 DNS、业务内网的单位 VPN。
